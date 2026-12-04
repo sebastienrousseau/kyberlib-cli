@@ -1,7 +1,19 @@
 Output .github/demo.gif
 Set FontSize 14
 Set Width 1000
-Set Height 500
-Type "cargo run --quiet"
+Set Height 520
+Type "cargo run --quiet -- tui"
 Enter
-Sleep 3s
+Sleep 2s
+Enter
+Sleep 1s
+Tab
+Sleep 500ms
+Enter
+Sleep 1s
+Tab
+Sleep 500ms
+Enter
+Sleep 2s
+Type "q"
+Sleep 500ms
