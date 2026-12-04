@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+cff-version: 1.2.0
+title: kyberlib-cli
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/sebastienrousseau/kyberlib-cli
+license: Apache-2.0 OR MIT
+version: 0.0.18

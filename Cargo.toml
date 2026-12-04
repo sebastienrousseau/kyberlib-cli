@@ -1,0 +1,10 @@
+[package]
+name = "kyberlib-cli"
+version = "0.0.18"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+kyberlib = "0.0.18"
+petitcarnets = "0.0.11"
+rand = "0.8"
