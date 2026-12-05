@@ -29,12 +29,15 @@ jobs:
       - name: Verify docs and version carriers
         run: python3 scripts/check_docs.py
       - name: Build checksums and release notes
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           mkdir -p dist
-          git archive --format=tar.gz --prefix="kyberlib-cli-${{ github.ref_name }}/" -o "dist/kyberlib-cli-${{ github.ref_name }}.tar.gz" HEAD
-          (cd dist && shasum -a 256 *.tar.gz > SHA256SUMS)
-          VERSION="${{ github.ref_name#v }}"
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+          git archive --format=tar.gz --prefix="kyberlib-cli-${REF_NAME}/" -o "dist/kyberlib-cli-${REF_NAME}.tar.gz" HEAD
+          (cd dist && shasum -a 256 -- *.tar.gz > SHA256SUMS)
+          VERSION="${REF_NAME#v}"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
             VERSION="0.0.18"
           fi
           python3 scripts/release_notes.py "$VERSION" dist/SHA256SUMS > dist/RELEASE_NOTES.md
@@ -42,8 +45,9 @@ jobs:
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          VERSION="${{ github.ref_name#v }}"
+          VERSION="${REF_NAME#v}"
           gh release create "v${VERSION}" dist/*.tar.gz dist/SHA256SUMS \
             --verify-tag \
             --title "kyberlib-cli ${VERSION}" \
