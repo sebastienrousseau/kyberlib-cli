@@ -8,5 +8,5 @@ publish = false
 
 [dependencies]
 kyberlib = "0.0.25"
-petitcarnets = "0.0.11"
+petitcarnets = "0.0.12"
 rand = "0.8"
