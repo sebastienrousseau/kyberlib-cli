@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-FROM mcr.microsoft.com/devcontainers/rust:1-1-bookworm@sha256:fc57fb865035c5395e85246c8842b071ced6e7cde727b3c98abbcc794eaf4759
+FROM mcr.microsoft.com/devcontainers/rust:2.1-bookworm@sha256:99196945fec17043ebd2d802b01c9700a68e51722a009612fbc3ab31c1cf325d
 
 RUN rustup component add clippy rustfmt llvm-tools-preview \
     && cargo install --locked cargo-deny cargo-machete
