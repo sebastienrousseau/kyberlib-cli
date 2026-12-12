@@ -7,21 +7,19 @@
 <h1 align="center">kyberlib-cli</h1>
 
 <p align="center">
-  Command-line tool for FIPS 203 ML-KEM key generation, encapsulation, decapsulation, and PKCS#8 inspection.
+  Experimental preview: a terminal program that runs a FIPS 203 ML-KEM round trip with kyberlib. Built from source; not published to any registry.
 </p>
 
 <p align="center">
   <a href="https://github.com/sebastienrousseau/kyberlib-cli/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/kyberlib-cli/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
-  <a href="https://crates.io/crates/kyberlib-cli"><img src="https://img.shields.io/crates/v/kyberlib-cli.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
-  <a href="https://docs.rs/kyberlib-cli"><img src="https://img.shields.io/docsrs/kyberlib-cli?style=for-the-badge&labelColor=555555" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/kyberlib-cli"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/kyberlib-cli?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/MSRV-1.89-93450a.svg?style=for-the-badge&logo=rust" alt="Minimum Rust version: 1.89" height="28" /></a>
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/kyberlib-cli/main/.github/demo.gif" alt="kyberlib-cli terminal demo" width="100%" />
-</p>
+---
+
+kyberlib-cli 0.0.25 is an experimental preview built on [kyberlib](https://github.com/sebastienrousseau/kyberlib) 0.0.25. Run with no arguments, it generates an ML-KEM-768 key pair, encapsulates a shared secret to the encapsulation key, decapsulates it with the decapsulation key, checks that both shared secrets match, and prints one line. Run as `kyberlib-cli tui`, it opens an interactive terminal UI that runs the same round trip for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. It has no subcommands or options, reads and writes no files, and does not output keys. It is not published to crates.io or any other registry: build it from source.
 
 ---
 
@@ -29,22 +27,22 @@
 
 **Getting started**
 
-- [Install](#install): package installation
+- [Install](#install): build from source
 - [Requirements](#requirements): toolchain floor, platforms
-- [Quick Start](#quick-start): minimal runnable example
+- [Quick Start](#quick-start): the two ways to run it
 
-**The kyberlib-cli ecosystem**
+**The kyberlib ecosystem**
 
-- [The kyberlib-cli ecosystem](#the-kyberlib-cli-ecosystem): sibling crates and SDKs
+- [The kyberlib ecosystem](#the-kyberlib-ecosystem): the library and the tools built around it
 
 **Library reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance): supported operations
-- [Ecosystem comparison](#ecosystem-comparison): comparison matrix
-- [Benchmarks](#benchmarks): reference performance
-- [Features](#features): capability list
-- [Configuration](#configuration): toolchain and build options
-- [Examples](#examples): runnable examples
+- [Capabilities at a glance](#capabilities-at-a-glance): what the preview does, and what is planned
+- [Ecosystem comparison](#ecosystem-comparison): none for this preview
+- [Benchmarks](#benchmarks): none for this preview
+- [Features](#features): the two modes in detail
+- [Configuration](#configuration): none
+- [Examples](#examples): sample runs
 
 **Operational**
 
@@ -59,39 +57,68 @@
 
 ## Install
 
-### As a library
+### From source
+
+kyberlib-cli is not on crates.io. Build it from a clone:
 
 ```sh
-cargo install kyberlib-cli --locked
+git clone https://github.com/sebastienrousseau/kyberlib-cli.git
+cd kyberlib-cli
+cargo build --release
 ```
+
+The binary is `target/release/kyberlib-cli`. `cargo run --release` builds and runs it in one step.
 
 ---
 
 ## Requirements
 
-Minimum Rust version: 1.89 on Linux, macOS, and Windows.
+- Rust 1.89 or later. Built and tested with Rust 1.89.0 and 1.100.1 on Linux (x86_64); other platforms have not been tested.
+- A terminal that handles ANSI escape sequences, for the `tui` mode.
 
 ---
 
 ## Quick Start
 
 ```sh
-kyberlib-cli keygen --param ml-kem-768 --out key.pem
+cargo run --release
 ```
+
+Prints:
+
+```text
+ML-KEM-768 keypair + handshake verified (run `kyberlib-cli tui` for interactive TUI)
+```
+
+```sh
+cargo run --release -- tui
+```
+
+Opens the terminal UI. Press Enter to run a round trip for the selected parameter set, Tab to move to the next set, and q to quit.
 
 ---
 
-## The kyberlib-cli ecosystem
+## The kyberlib ecosystem
 
-Part of the [kyberlib](https://github.com/sebastienrousseau/kyberlib) FIPS 203 ML-KEM family.
+kyberlib is one library and the tools built around it, all at version
+0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+`kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
+unpublished until the third-party audit. The CLI, the C library and the
+two SDKs are experimental previews: built from source, not published,
+and smaller than the library, as each row says.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [kyberlib](https://github.com/sebastienrousseau/kyberlib) | Pure-Rust FIPS 203 ML-KEM core | Rust applications and libraries |
-| [kyberlib-cli](https://github.com/sebastienrousseau/kyberlib-cli) | FIPS 203 ML-KEM CLI | Terminal and CI workflows |
-| [kyberlib-c](https://github.com/sebastienrousseau/kyberlib-c) | C-FFI `cdylib` and headers | C/C++ and system libraries |
-| [kyberlib-sdk-python](https://github.com/sebastienrousseau/kyberlib-sdk-python) | Python SDK | Python services |
-| [kyberlib-sdk-typescript](https://github.com/sebastienrousseau/kyberlib-sdk-typescript) | TypeScript SDK | Node.js and browser apps |
+| [`kyberlib`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib) | FIPS 203 ML-KEM-512, -768 and -1024; typed `KemCore` API; optional `fips` backend. On crates.io | Any Rust program that needs post-quantum key exchange |
+| [`kyberlib-wasm`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-wasm) | `wasm-bindgen` bindings for ML-KEM-768. On crates.io; no npm package | Browsers, Node.js, Deno, Cloudflare Workers |
+| [`kyberlib-hybrid`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-hybrid) | RFC 10024 TLS hybrid groups X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024, and the X-Wing KEM. Unpublished until the audit | TLS stacks; HPKE-style protocols that need one hybrid secret |
+| [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8) | RFC 9935 PKCS#8, SubjectPublicKeyInfo and PEM, including encrypted PKCS#8. Unpublished until the audit | Key files that OpenSSL 3.5 reads and writes |
+| [`kyberlib-cli`](https://github.com/sebastienrousseau/kyberlib-cli) | Experimental preview: runs an ML-KEM-768 round trip, and all three parameter sets in an interactive terminal UI. Build from source | Trying kyberlib from a terminal |
+| [`kyberlib-c`](https://github.com/sebastienrousseau/kyberlib-c) | Experimental preview: a C ABI with one function, which validates an ML-KEM-768 encapsulation key. Build from source | Early C integration testing |
+| [`kyberlib-sdk-python`](https://github.com/sebastienrousseau/kyberlib-sdk-python) | Experimental preview: checks ML-KEM-768 key lengths in pure Python; it does not call kyberlib yet. Build from source | Following the Python API as it takes shape |
+| [`kyberlib-sdk-typescript`](https://github.com/sebastienrousseau/kyberlib-sdk-typescript) | Experimental preview: checks ML-KEM-768 key lengths in TypeScript; it does not call `kyberlib-wasm` yet. Build from source | Following the TypeScript API as it takes shape |
+| [kyberlib.com](https://kyberlib.com/) | Project website ([source](https://github.com/sebastienrousseau/kyberlib.github.io)) | Guides, security notes and the changelog |
+| [docs.kyberlib.com](https://docs.kyberlib.com/kyberlib/index.html) | API reference for every crate in the workspace | Looking up types and functions |
 
 ---
 
@@ -99,57 +126,85 @@ Part of the [kyberlib](https://github.com/sebastienrousseau/kyberlib) FIPS 203 M
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| FIPS 203 ML-KEM | ML-KEM-512, -768, -1024 | Supported |
-| Fuzzing | ClusterFuzzLite PR gate | Active |
+| Round trip | ML-KEM-768 key generation, encapsulation, decapsulation and shared-secret check, run with no arguments | Available |
+| Terminal UI | The same round trip for ML-KEM-512, -768 and -1024, chosen interactively (`kyberlib-cli tui`) | Available |
+| Subcommands | `keygen`, `encaps` and `decaps` that read and write key and ciphertext files | Planned |
+| Key formats | PKCS#8, SubjectPublicKeyInfo and PEM inspection | Planned |
 
 ---
 
 ## Ecosystem comparison
 
-See [kyberlib docs/COMPARISON.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md).
+kyberlib-cli is a preview that demonstrates kyberlib, and it has not been compared with other ML-KEM command-line tools. For how the kyberlib library compares with other ML-KEM implementations, see [kyberlib docs/COMPARISON.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/COMPARISON.md).
 
 ---
 
 ## Benchmarks
 
-See [kyberlib docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md).
+kyberlib-cli has no benchmarks of its own. The library's measurements are in [kyberlib docs/BENCHMARKS.md](https://github.com/sebastienrousseau/kyberlib/blob/main/docs/BENCHMARKS.md).
 
 ---
 
 ## Features
 
-Pure-Rust FIPS 203 ML-KEM interoperability across targets.
+- **Default mode** (no arguments): generates an ML-KEM-768 key pair with the operating-system-seeded `rand::thread_rng`, encapsulates, decapsulates, and checks that both shared secrets are equal. On success it prints one line and exits with status 0; on a mismatch it panics. Arguments other than `tui` are ignored.
+- **`tui` mode**: three cards show ML-KEM-512, -768 and -1024 with their encapsulation key, ciphertext and decapsulation key sizes. Enter or g runs a round trip for the selected set and shows `PASS` or `FAIL`, the first 8 bytes of the shared secret in hex, and a run counter. Tab, Right or l selects the next set; Left or h the previous one; q, Esc or Ctrl+C quits.
+- Keys and shared secrets exist only in memory for one round trip; nothing is written to disk.
 
 ---
 
 ## Configuration
 
-Standard toolchain configuration via manifest and `Makefile`.
+None. kyberlib-cli has no options, environment variables or configuration files.
 
 ---
 
 ## Examples
 
-See tests and `fuzz/` targets in this repository.
+There is no `examples/` directory. The two runs under [Quick Start](#quick-start) are the examples. A sample `tui` screen after one run:
+
+```text
+  kyberlib-cli · FIPS 203 ML-KEM Workbench
+
+┌──────────────────┐╭──────────────────╮┌──────────────────┐
+│ML-KEM-512        ││ML-KEM-768        ││ML-KEM-1024       │
+│ek:800B  ct:768B  ││ek:1184B  ct:1088B││ek:1568B  ct:1568B│
+│dk:1632B          ││dk:2400B          ││dk:3168B          │
+└──────────────────┘╰──────────────────╯└──────────────────┘
+
+╭────────────────────────────────────────────────────────────╮
+│PASS  ML-KEM-768  ss[0..8]=16b2a3b424e5af24…  (run #1)      │
+╰────────────────────────────────────────────────────────────╯
+
+  tab / ← / →  parameter set   ·   enter / g  run handshake   ·   q  quit
+```
 
 ---
 
 ## When not to use kyberlib-cli
 
-Pre-1.0 (`0.0.18`); not yet independently audited.
+- To generate, store or exchange real keys. It cannot: it has no subcommands, does not output keys, and reads and writes no files. Use the [kyberlib](https://github.com/sebastienrousseau/kyberlib) library directly.
+- When you need PKCS#8 or PEM key files. That support is planned, not present; the library side is [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8).
+- When the screen may be recorded or shared: `tui` mode shows the first 8 bytes of each shared secret.
+- When you need a tested, supported tool. This is a pre-1.0 (`0.0.25`) experimental preview, it has not been audited, and CI does not build or test its Rust code (see [Development](#development)).
+- In `tui` mode, after you select another parameter set, the result line names the new set but still shows the previous run's result until you run again.
 
 ---
 
 ## Development
 
 ```bash
-make ci
-make check-docs
+make ci          # cargo fmt --check, cargo clippy -D warnings, cargo test --locked
+make check-docs  # README headings, PR template sync, version carriers
 ```
+
+The test suite is one unit test, which runs the round trip for all three parameter sets. CI (`.github/workflows/ci.yml`) runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review; it does not build or test the Rust code. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib's `MlKem768EncapKey::try_from_slice`; it exercises the library's key parser, not kyberlib-cli code.
 
 ---
 
 ## Security
+
+kyberlib-cli 0.0.18 depended on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.25 depends on kyberlib 0.0.25.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -166,7 +221,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Stability guarantees
 
-`0.0.x` SemVer: the patch version is the breaking axis until `1.0.0`.
+`0.0.x` SemVer: the patch version is the breaking axis until `1.0.0`. The preview has no stable interface yet: its output text, key bindings and modes may change in any release.
 
 ---
 
