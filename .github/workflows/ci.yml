@@ -69,8 +69,11 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --all-targets -- -D warnings
-      - name: The binary must forbid unsafe code
-        run: grep -q '^#!\[forbid(unsafe_code)\]' src/main.rs
+      - name: The crate must forbid unsafe code
+        run: |
+          for f in src/lib.rs src/main.rs; do
+            grep -q '^#!\[forbid(unsafe_code)\]' "$f" || { echo "::error::$f lacks #![forbid(unsafe_code)]"; exit 1; }
+          done
   msrv:
     name: MSRV
     runs-on: ubuntu-latest

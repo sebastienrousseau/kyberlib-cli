@@ -21,8 +21,8 @@ You need Rust 1.89 or later. `make coverage` also needs
 
 ## Ground rules
 
-- **No `unsafe`.** `src/main.rs` is `#![forbid(unsafe_code)]`, and CI
-  checks that the attribute is there.
+- **No `unsafe`.** `src/lib.rs` and `src/main.rs` are `#![forbid(unsafe_code)]`,
+  and CI checks that the attribute is there.
 - **No new dependency without approval.** A new crate in `Cargo.toml`
   or `Cargo.lock` needs the maintainer's explicit approval in the pull
   request.
@@ -34,11 +34,14 @@ You need Rust 1.89 or later. `make coverage` also needs
 New or changed behaviour needs a test in the same pull request. A bug
 fix comes with a test that fails before the fix and passes after it.
 
-- Unit tests live in the `tests` module at the bottom of `src/main.rs`.
+- Unit tests live in the `tests` module at the bottom of `src/lib.rs`.
   They drive `TuiModel` directly: key presses through `update`, the
   rendered screen through `view`.
 - End-to-end tests live in `tests/cli.rs` and run the compiled binary.
 - `make test` (`cargo test --locked`) runs both.
+- Logic belongs in `src/lib.rs`, where the unit tests and the fuzz
+  target `fuzz/fuzz_targets/fuzz_cli_parse.rs` can reach it; `src/main.rs`
+  only dispatches.
 - `make coverage` fails below 80% line coverage. CI runs the same gate,
   and a second job fails below 80% branch coverage (nightly
   `cargo llvm-cov --branch`).

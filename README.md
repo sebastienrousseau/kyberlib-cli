@@ -200,7 +200,7 @@ make coverage    # cargo llvm-cov, fails below 80% line coverage
 make check-docs  # README headings, PR template sync, version carriers
 ```
 
-The tests are 10 unit tests in `src/main.rs` (the round trip for all three parameter sets, every key binding, the rendered screen) and 3 end-to-end tests in `tests/cli.rs` that run the binary (default mode, ignored arguments, and `tui` with no terminal). CI (`.github/workflows/ci.yml`) builds and tests with warnings denied, runs clippy, tests on the MSRV, gates line and branch coverage at 80%, checks DCO sign-off, and runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review. [`DEVELOPMENT.md`](DEVELOPMENT.md) lists every job and make target. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib's `MlKem768EncapKey::try_from_slice`; it exercises the library's key parser, not kyberlib-cli code.
+The tests are 11 unit tests in `src/lib.rs` (argument dispatch, the round trip for all three parameter sets, every key binding, the rendered screen) and 3 end-to-end tests in `tests/cli.rs` that run the binary (default mode, ignored arguments, and `tui` with no terminal). CI (`.github/workflows/ci.yml`) builds and tests with warnings denied, runs clippy, tests on the MSRV, gates line and branch coverage at 80%, checks DCO sign-off, and runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review. [`DEVELOPMENT.md`](DEVELOPMENT.md) lists every job and make target. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib-cli's argument dispatch and, as key presses, to the TUI model.
 
 ---
 

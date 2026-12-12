@@ -10,8 +10,8 @@ because the strongest claim this project makes is about what it
 
 ## What this software is
 
-`kyberlib-cli` is an experimental preview: one binary, `src/main.rs`,
-that runs a FIPS 203 ML-KEM round trip with the
+`kyberlib-cli` is an experimental preview: one binary, `src/main.rs`
+over the logic in `src/lib.rs`, that runs a FIPS 203 ML-KEM round trip with the
 [kyberlib](https://github.com/sebastienrousseau/kyberlib) crate. With no
 arguments it runs ML-KEM-768 once and prints one line. As
 `kyberlib-cli tui` it opens a terminal UI that runs the same round trip
@@ -90,7 +90,7 @@ length of one round trip and are never printed or written.
 
 | Weakness | Countermeasure |
 | :--- | :--- |
-| CWE-119, CWE-787: memory corruption | Safe Rust; `src/main.rs` is `#![forbid(unsafe_code)]`, checked in CI |
+| CWE-119, CWE-787: memory corruption | Safe Rust; `src/lib.rs` and `src/main.rs` are `#![forbid(unsafe_code)]`, checked in CI |
 | CWE-20: improper input validation | Arguments and keys are only compared with fixed strings; nothing is parsed |
 | CWE-200, CWE-532: exposure of sensitive information | Keys, ciphertexts and full shared secrets are never printed, logged or written; only an 8-byte prefix is shown, and that is documented |
 | CWE-330, CWE-338: weak randomness | `rand::thread_rng`, a cryptographically secure generator seeded from the operating system |
@@ -100,20 +100,22 @@ length of one round trip and are never printed or written.
 
 ## The evidence
 
-- `#![forbid(unsafe_code)]` in `src/main.rs`, checked by the
-  `Rust lint` CI job.
-- 13 tests: 10 unit tests in `src/main.rs` over the round trip for all
-  three parameter sets, every key binding, the parameter-set sizes and
-  the rendered screen, and 3 end-to-end tests in `tests/cli.rs` that run
+- `#![forbid(unsafe_code)]` in `src/lib.rs` and `src/main.rs`, checked
+  by the `Rust lint` CI job.
+- 14 tests: 11 unit tests in `src/lib.rs` over argument dispatch, the
+  round trip for all three parameter sets, every key binding, the
+  parameter-set sizes and the rendered screen, and 3 end-to-end tests in `tests/cli.rs` that run
   the compiled binary (default mode, ignored arguments, and `tui` mode
   without a terminal, which must exit 1 with an error).
 - Line coverage gated at 80% and branch coverage gated at 80% in CI
   (`cargo llvm-cov`).
 - `cargo clippy --all-targets -- -D warnings` and
   `RUSTFLAGS="-D warnings"` on every pull request.
-- ClusterFuzzLite on every pull request. Its one target,
-  `fuzz_cli_parse`, exercises kyberlib's `MlKem768EncapKey::try_from_slice`,
-  not kyberlib-cli code, because this crate parses no external data.
+- ClusterFuzzLite on every pull request, with AddressSanitizer. Its one
+  target, `fuzz_cli_parse`, feeds arbitrary bytes to kyberlib-cli's own
+  input handling: as an argument list to `parse_mode`, and as up to 64
+  key presses to `TuiModel::update`, failing on a panic or a `FAIL`
+  result.
 
 ## What this case does *not* claim
 

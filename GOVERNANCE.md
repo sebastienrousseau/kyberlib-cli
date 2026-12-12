@@ -39,8 +39,9 @@ The mitigations are the ones available to a single-maintainer project:
   `.github/workflows/release.yml` builds a release from a tag. Neither
   depends on a machine only one person has.
 - The licence is MIT OR Apache-2.0, so a fork needs no permission.
-- Commits are signed with the SSH keys listed in [KEYS.asc](KEYS.asc),
-  so a successor can establish who wrote what.
+- Commits and release tags (from `v0.0.25`) are signed with the SSH
+  keys listed in [KEYS.asc](KEYS.asc), so a successor can establish
+  who wrote what and what shipped when.
 
 ## Access continuity
 
