@@ -21,9 +21,9 @@ dependencies = [
 
 [[package]]
 name = "kyberlib"
-version = "0.0.18"
+version = "0.0.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1690eed0fe3728415236ed98a21304bb3f5974fcf37e2614dfbdf182db174c5d"
+checksum = "0883948997face804510e06778adfdbf97d551e321bfa7a6575989c65451f53c"
 dependencies = [
  "rand_core",
  "zeroize",
@@ -31,7 +31,7 @@ dependencies = [
 
 [[package]]
 name = "kyberlib-cli"
-version = "0.0.18"
+version = "0.0.25"
 dependencies = [
  "kyberlib",
  "petitcarnets",
