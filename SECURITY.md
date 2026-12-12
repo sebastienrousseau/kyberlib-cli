@@ -1,4 +1,27 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Security Policy
 
-Report vulnerabilities privately via [GitHub Security Advisories](https://github.com/sebastienrousseau/kyberlib-cli/security/advisories/new).
-Do not open public issues for security bugs.
+## Supported versions
+
+kyberlib-cli is an experimental preview. Only the latest `0.0.x` version receives security fixes.
+
+| Version | Supported |
+| :--- | :---: |
+| `0.0.25` | Yes |
+| `< 0.0.25` | No |
+
+kyberlib-cli 0.0.18 depends on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.25 depends on kyberlib 0.0.25.
+
+## Reporting a vulnerability
+
+Do not open public issues for security bugs. Report them privately through [GitHub Security Advisories](https://github.com/sebastienrousseau/kyberlib-cli/security/advisories/new), with a description, the affected version or commit, and a reproducer if you have one. A vulnerability in the ML-KEM implementation itself belongs to [kyberlib](https://github.com/sebastienrousseau/kyberlib/blob/main/SECURITY.md).
+
+## Response and disclosure
+
+- Acknowledgement within 48 hours.
+- Triage and severity within 7 days.
+- Fix target within 30 days for critical issues.
+
+Disclosure is coordinated: once a fix is available, a patched version and a GitHub security advisory are published, with credit to the reporter if they agree.
