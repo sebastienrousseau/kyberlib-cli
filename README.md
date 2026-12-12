@@ -173,3 +173,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## License
 
 Dual-licensed under either of [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).
+
+### Independence disclaimer
+
+kyberlib is an independent open-source project maintained in a personal capacity. It is not affiliated with or endorsed by any employer.
