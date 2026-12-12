@@ -197,7 +197,9 @@ fn main() {
     let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
     let ss_b = dk.decapsulate(&ct);
     assert_eq!(ss_a, ss_b);
-    println!("ML-KEM-768 keypair + handshake verified (run `kyberlib-cli tui` for interactive TUI)");
+    println!(
+        "ML-KEM-768 keypair + handshake verified (run `kyberlib-cli tui` for interactive TUI)"
+    );
 }
 
 #[cfg(test)]
