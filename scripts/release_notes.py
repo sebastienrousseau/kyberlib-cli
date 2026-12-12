@@ -40,6 +40,11 @@ def _changelog_bullets(version: str) -> list[str]:
         if in_section and line.startswith("- "):
             clean = line[2:].replace("\u2014", "-").strip()
             bullets.append(f"* {clean}")
+        elif in_section and bullets and line.startswith("  ") and line.strip():
+            # A wrapped bullet continues on indented lines: join them so
+            # the release notes never cut a highlight mid-sentence.
+            more = line.strip().replace("\u2014", "-")
+            bullets[-1] = f"{bullets[-1]} {more}"
     return bullets[:4]
 
 
