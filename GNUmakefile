@@ -9,3 +9,5 @@ test:
 
 install:
 	install -d $(DESTDIR)$(PREFIX)/bin
+
+include Makefile
