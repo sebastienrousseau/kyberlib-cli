@@ -46,9 +46,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "petitcarnets"
-version = "0.0.11"
+version = "0.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "023206997d2b9c97a15cdef47e40087b390574a4185fc23755498fd43587f6da"
+checksum = "35294c7e8c55e9658f248e6004624953a693207a0cb1fce3ddd6d3b566f51f4c"
 
 [[package]]
 name = "ppv-lite86"
