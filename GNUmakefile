@@ -1,13 +1,5 @@
-PREFIX ?= /usr/local
-DESTDIR ?=
-
-all:
-	cargo build --release --locked
-
-test:
-	cargo test --locked
-
-install:
-	install -d $(DESTDIR)$(PREFIX)/bin
-
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# GNU make reads this file before Makefile; every target lives in Makefile.
 include Makefile

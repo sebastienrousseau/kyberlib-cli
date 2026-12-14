@@ -24,4 +24,8 @@ Do not open public issues for security bugs. Report them privately through [GitH
 - Triage and severity within 7 days.
 - Fix target within 30 days for critical issues.
 
-Disclosure is coordinated: once a fix is available, a patched version and a GitHub security advisory are published, with credit to the reporter if they agree.
+Disclosure is coordinated: once a fix is available, a patched version and a GitHub security advisory are published.
+
+## Credit
+
+Reporters are credited by the name or handle they choose, in the GitHub security advisory's credits and in the `### Security` entry of [`CHANGELOG.md`](CHANGELOG.md) for the release with the fix. A reporter who prefers not to be named is not named. Credit is offered for every valid report, whatever its severity.

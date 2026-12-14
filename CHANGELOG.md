@@ -1,4 +1,27 @@
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Changelog
+
+## Unreleased
+
+### Added
+
+- **CI builds and tests the Rust code**: new jobs build and test with `RUSTFLAGS="-D warnings"`, run rustfmt and clippy with `-D warnings`, test on the MSRV (1.89), gate line and branch coverage at 80% with `cargo llvm-cov`, and check DCO sign-off on pull requests.
+- **Tests**: 10 more unit tests (argument dispatch, key bindings, rendered screen, parameter-set sizes) and 3 end-to-end tests in `tests/cli.rs`.
+- **Project documents**: `DCO`, `docs/ASSURANCE-CASE.md`, `docs/ROADMAP.md`; `GOVERNANCE.md` states roles, access continuity and the bus factor; `CONTRIBUTING.md` states the test policy, code review standards and DCO sign-off; `SECURITY.md` states how reporters are credited.
+- **Make targets**: `build`, `test`, `lint`, `fmt-check`, `clippy`, `coverage`, `install` and `uninstall`, with overridable `CARGO`, `INSTALL`, `PREFIX`, `BINDIR` and `DESTDIR`.
+
+### Fixed
+
+- **Space in `tui` mode**: Space now runs a round trip. The key was matched as `" "`, which a `petitcarnets` key never equals (it is written `"space"`), so the binding never fired.
+- **`make install`** installs the binary; it created the directory only.
+- **Pre-commit hooks**: `make fmt-check` and `make clippy` exist; the `kyberslash-guard` and `non-exhaustive-guard` hooks, which called targets this repository does not have, are removed.
+
+### Security
+
+- **`#![forbid(unsafe_code)]`** in `src/lib.rs` and `src/main.rs`, checked in CI.
+- **Fuzzing covers kyberlib-cli's own code**: the logic moved from `src/main.rs` into an unpublished library target, `src/lib.rs`, and `fuzz_cli_parse` now feeds arbitrary bytes to `parse_mode` and, as key presses, to the TUI model. It used to call only kyberlib's `MlKem768EncapKey::try_from_slice`.
 
 ## [0.0.25] - 2026-12-12
 

@@ -1,4 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 
 <p align="center">
   <img src="https://cloudcdn.pro/kyberlib/v1/logos/kyberlib.svg" alt="kyberlib-cli logo" width="128" />
@@ -148,7 +149,7 @@ kyberlib-cli has no benchmarks of its own. The library's measurements are in [ky
 ## Features
 
 - **Default mode** (no arguments): generates an ML-KEM-768 key pair with the operating-system-seeded `rand::thread_rng`, encapsulates, decapsulates, and checks that both shared secrets are equal. On success it prints one line and exits with status 0; on a mismatch it panics. Arguments other than `tui` are ignored.
-- **`tui` mode**: three cards show ML-KEM-512, -768 and -1024 with their encapsulation key, ciphertext and decapsulation key sizes. Enter or g runs a round trip for the selected set and shows `PASS` or `FAIL`, the first 8 bytes of the shared secret in hex, and a run counter. Tab, Right or l selects the next set; Left or h the previous one; q, Esc or Ctrl+C quits.
+- **`tui` mode**: three cards show ML-KEM-512, -768 and -1024 with their encapsulation key, ciphertext and decapsulation key sizes. Enter, g or Space runs a round trip for the selected set and shows `PASS` or `FAIL`, the first 8 bytes of the shared secret in hex, and a run counter. Tab, Right or l selects the next set; Left or h the previous one; q, Esc or Ctrl+C quits.
 - Keys and shared secrets exist only in memory for one round trip; nothing is written to disk.
 
 ---
@@ -186,7 +187,7 @@ There is no `examples/` directory. The two runs under [Quick Start](#quick-start
 - To generate, store or exchange real keys. It cannot: it has no subcommands, does not output keys, and reads and writes no files. Use the [kyberlib](https://github.com/sebastienrousseau/kyberlib) library directly.
 - When you need PKCS#8 or PEM key files. That support is planned, not present; the library side is [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8).
 - When the screen may be recorded or shared: `tui` mode shows the first 8 bytes of each shared secret.
-- When you need a tested, supported tool. This is a pre-1.0 (`0.0.25`) experimental preview, it has not been audited, and CI does not build or test its Rust code (see [Development](#development)).
+- When you need a supported tool. This is a pre-1.0 (`0.0.25`) experimental preview with one maintainer, and it has not been audited.
 - In `tui` mode, after you select another parameter set, the result line names the new set but still shows the previous run's result until you run again.
 
 ---
@@ -195,10 +196,11 @@ There is no `examples/` directory. The two runs under [Quick Start](#quick-start
 
 ```bash
 make ci          # cargo fmt --check, cargo clippy -D warnings, cargo test --locked
+make coverage    # cargo llvm-cov, fails below 80% line coverage
 make check-docs  # README headings, PR template sync, version carriers
 ```
 
-The test suite is one unit test, which runs the round trip for all three parameter sets. CI (`.github/workflows/ci.yml`) runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review; it does not build or test the Rust code. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib's `MlKem768EncapKey::try_from_slice`; it exercises the library's key parser, not kyberlib-cli code.
+The tests are 11 unit tests in `src/lib.rs` (argument dispatch, the round trip for all three parameter sets, every key binding, the rendered screen) and 3 end-to-end tests in `tests/cli.rs` that run the binary (default mode, ignored arguments, and `tui` with no terminal). CI (`.github/workflows/ci.yml`) builds and tests with warnings denied, runs clippy, tests on the MSRV, gates line and branch coverage at 80%, checks DCO sign-off, and runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review. [`DEVELOPMENT.md`](DEVELOPMENT.md) lists every job and make target. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib-cli's argument dispatch and, as key presses, to the TUI model.
 
 ---
 
@@ -214,6 +216,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 - [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and security argument
+- [`docs/ROADMAP.md`](docs/ROADMAP.md)
+- [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
