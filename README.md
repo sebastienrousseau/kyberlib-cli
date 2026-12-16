@@ -70,6 +70,8 @@ cargo build --release
 
 The binary is `target/release/kyberlib-cli`. `cargo run --release` builds and runs it in one step.
 
+To check a downloaded release's source archive against its signed tag, see [`docs/VERIFYING.md`](docs/VERIFYING.md).
+
 ---
 
 ## Requirements
@@ -217,6 +219,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and security argument
+- [`docs/VERIFYING.md`](docs/VERIFYING.md): check a release against its signed tag
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)

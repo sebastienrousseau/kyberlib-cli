@@ -11,6 +11,7 @@
 - **Tests**: 10 more unit tests (argument dispatch, key bindings, rendered screen, parameter-set sizes) and 3 end-to-end tests in `tests/cli.rs`.
 - **Project documents**: `DCO`, `docs/ASSURANCE-CASE.md`, `docs/ROADMAP.md`; `GOVERNANCE.md` states roles, access continuity and the bus factor; `CONTRIBUTING.md` states the test policy, code review standards and DCO sign-off; `SECURITY.md` states how reporters are credited.
 - **Make targets**: `build`, `test`, `lint`, `fmt-check`, `clippy`, `coverage`, `install` and `uninstall`, with overridable `CARGO`, `INSTALL`, `PREFIX`, `BINDIR` and `DESTDIR`.
+- **`docs/VERIFYING.md`**: how to check a release's source archive against `SHA256SUMS` and against the SSH-signed release tag, using the keys in `KEYS.asc`.
 
 ### Fixed
 
