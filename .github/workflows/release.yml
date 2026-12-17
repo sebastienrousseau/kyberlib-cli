@@ -41,7 +41,7 @@ jobs:
           (cd dist && shasum -a 256 -- *.tar.gz > SHA256SUMS)
           VERSION="${REF_NAME#v}"
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            VERSION="0.0.26"
+            VERSION="0.0.27"
           fi
           python3 scripts/release_notes.py "$VERSION" dist/SHA256SUMS > dist/RELEASE_NOTES.md
       - name: Publish GitHub Release

@@ -19,13 +19,13 @@ is the release tag: an annotated tag signed with one of the SSH keys in
 tag's signature, and then check that the archive holds exactly the
 signed tag's tree.
 
-Replace `0.0.26` with the version you are verifying.
+Replace `0.0.27` with the version you are verifying.
 
 ## 1. Download the release assets
 
 ```bash
 mkdir kyberlib-cli-release && cd kyberlib-cli-release
-gh release download v0.0.26 -R sebastienrousseau/kyberlib-cli
+gh release download v0.0.27 -R sebastienrousseau/kyberlib-cli
 ```
 
 ## 2. Verify the SHA-256 checksum
@@ -43,7 +43,7 @@ cover that.
 ```bash
 git clone https://github.com/sebastienrousseau/kyberlib-cli.git
 cd kyberlib-cli
-git -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.26
+git -c gpg.ssh.allowedSignersFile=KEYS.asc verify-tag v0.0.27
 ```
 
 A good tag prints
@@ -62,8 +62,8 @@ From the clone, rebuild the archive's tar stream from the tag and
 compare it with the downloaded one:
 
 ```bash
-git archive --format=tar --prefix=kyberlib-cli-v0.0.26/ v0.0.26 | shasum -a 256
-gzip -dc ../kyberlib-cli-v0.0.26.tar.gz | shasum -a 256
+git archive --format=tar --prefix=kyberlib-cli-v0.0.27/ v0.0.27 | shasum -a 256
+gzip -dc ../kyberlib-cli-v0.0.27.tar.gz | shasum -a 256
 ```
 
 The two hashes are the same. Another Git version can write a different
@@ -72,8 +72,8 @@ instead:
 
 ```bash
 mkdir ../from-tag ../from-release
-git archive --prefix=kyberlib-cli-v0.0.26/ v0.0.26 | tar -x -C ../from-tag
-tar -xzf ../kyberlib-cli-v0.0.26.tar.gz -C ../from-release
+git archive --prefix=kyberlib-cli-v0.0.27/ v0.0.27 | tar -x -C ../from-tag
+tar -xzf ../kyberlib-cli-v0.0.27.tar.gz -C ../from-release
 diff -r ../from-tag ../from-release && echo identical
 ```
 
@@ -90,7 +90,7 @@ verify:
 
 ```bash
 curl -fsSL https://github.com/web-flow.gpg | gpg --import
-git verify-commit 'v0.0.26^{commit}'
+git verify-commit 'v0.0.27^{commit}'
 git log --show-signature -n 5
 ```
 
