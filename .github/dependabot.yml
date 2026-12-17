@@ -16,7 +16,7 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # kyberlib 0.0.25 takes rand_core 0.6 RNGs, which rand 0.8 provides.
+      # kyberlib 0.0.26 takes rand_core 0.6 RNGs, which rand 0.8 provides.
       # rand 0.9+ uses incompatible rand_core traits (and drops
       # thread_rng), so rand stays on 0.8 until kyberlib moves.
       - dependency-name: "rand"

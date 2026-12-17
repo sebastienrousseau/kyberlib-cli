@@ -13,7 +13,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 kyberlib-cli = { path = ".." }
-kyberlib = "0.0.25"
+kyberlib = "0.0.26"
 
 [[bin]]
 name = "fuzz_cli_parse"

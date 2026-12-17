@@ -20,7 +20,7 @@
 
 ---
 
-kyberlib-cli 0.0.25 is an experimental preview built on [kyberlib](https://github.com/sebastienrousseau/kyberlib) 0.0.25. Run with no arguments, it generates an ML-KEM-768 key pair, encapsulates a shared secret to the encapsulation key, decapsulates it with the decapsulation key, checks that both shared secrets match, and prints one line. Run as `kyberlib-cli tui`, it opens an interactive terminal UI that runs the same round trip for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. It has no subcommands or options, reads and writes no files, and does not output keys. It is not published to crates.io or any other registry: build it from source.
+kyberlib-cli 0.0.26 is an experimental preview built on [kyberlib](https://github.com/sebastienrousseau/kyberlib) 0.0.26. Run with no arguments, it generates an ML-KEM-768 key pair, encapsulates a shared secret to the encapsulation key, decapsulates it with the decapsulation key, checks that both shared secrets match, and prints one line. Run as `kyberlib-cli tui`, it opens an interactive terminal UI that runs the same round trip for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. It has no subcommands or options, reads and writes no files, and does not output keys. It is not published to crates.io or any other registry: build it from source.
 
 ---
 
@@ -70,6 +70,8 @@ cargo build --release
 
 The binary is `target/release/kyberlib-cli`. `cargo run --release` builds and runs it in one step.
 
+To check a downloaded release's source archive against its signed tag, see [`docs/VERIFYING.md`](docs/VERIFYING.md).
+
 ---
 
 ## Requirements
@@ -102,7 +104,7 @@ Opens the terminal UI. Press Enter to run a round trip for the selected paramete
 ## The kyberlib ecosystem
 
 kyberlib is one library and the tools built around it, all at version
-0.0.25. `kyberlib` and `kyberlib-wasm` are on crates.io.
+0.0.26. `kyberlib`, `kyberlib-simd` and `kyberlib-wasm` are on crates.io.
 `kyberlib-hybrid` and `kyberlib-pkcs8` are complete but stay
 unpublished until the third-party audit. The CLI, the C library and the
 two SDKs are experimental previews: built from source, not published,
@@ -187,7 +189,7 @@ There is no `examples/` directory. The two runs under [Quick Start](#quick-start
 - To generate, store or exchange real keys. It cannot: it has no subcommands, does not output keys, and reads and writes no files. Use the [kyberlib](https://github.com/sebastienrousseau/kyberlib) library directly.
 - When you need PKCS#8 or PEM key files. That support is planned, not present; the library side is [`kyberlib-pkcs8`](https://github.com/sebastienrousseau/kyberlib/tree/main/crates/kyberlib-pkcs8).
 - When the screen may be recorded or shared: `tui` mode shows the first 8 bytes of each shared secret.
-- When you need a supported tool. This is a pre-1.0 (`0.0.25`) experimental preview with one maintainer, and it has not been audited.
+- When you need a supported tool. This is a pre-1.0 (`0.0.26`) experimental preview with one maintainer, and it has not been audited.
 - In `tui` mode, after you select another parameter set, the result line names the new set but still shows the previous run's result until you run again.
 
 ---
@@ -206,7 +208,7 @@ The tests are 11 unit tests in `src/lib.rs` (argument dispatch, the round trip f
 
 ## Security
 
-kyberlib-cli 0.0.18 depended on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.25 depends on kyberlib 0.0.25.
+kyberlib-cli 0.0.18 depended on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.26 depends on kyberlib 0.0.26.
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -217,6 +219,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [`DEVELOPMENT.md`](DEVELOPMENT.md)
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md): threat model and security argument
+- [`docs/VERIFYING.md`](docs/VERIFYING.md): check a release against its signed tag
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)
 - [`GOVERNANCE.md`](GOVERNANCE.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
