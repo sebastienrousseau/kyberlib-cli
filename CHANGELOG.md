@@ -3,7 +3,11 @@
 
 # Changelog
 
-## Unreleased
+## [0.0.26] - 2026-12-17
+
+### Changed
+
+- **kyberlib 0.0.26**: depend on `kyberlib` 0.0.26 (was 0.0.25), in the crate and in the fuzz target. `Cargo.lock` gains `kyberlib-simd` 0.0.26, kyberlib's new SIMD kernel crate, on by default. The release workflow's dry-run version is 0.0.26.
 
 ### Added
 

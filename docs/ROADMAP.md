@@ -5,7 +5,7 @@
 
 ## Where this is
 
-kyberlib-cli 0.0.25 is an experimental preview. It runs an ML-KEM-768
+kyberlib-cli 0.0.26 is an experimental preview. It runs an ML-KEM-768
 round trip with no arguments, and the same round trip for all three
 parameter sets in `kyberlib-cli tui`. It reads and writes no files,
 outputs no keys, and is not published to any registry. The version

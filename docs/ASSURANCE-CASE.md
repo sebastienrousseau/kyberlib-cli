@@ -94,7 +94,7 @@ length of one round trip and are never printed or written.
 | CWE-20: improper input validation | Arguments and keys are only compared with fixed strings; nothing is parsed |
 | CWE-200, CWE-532: exposure of sensitive information | Keys, ciphertexts and full shared secrets are never printed, logged or written; only an 8-byte prefix is shown, and that is documented |
 | CWE-330, CWE-338: weak randomness | `rand::thread_rng`, a cryptographically secure generator seeded from the operating system |
-| CWE-208: timing side channel | Delegated to kyberlib, which fixed GHSA-h7mh-pvcw-w44r in 0.0.19; this crate pins kyberlib 0.0.25 |
+| CWE-208: timing side channel | Delegated to kyberlib, which fixed GHSA-h7mh-pvcw-w44r in 0.0.19; this crate pins kyberlib 0.0.26 |
 | CWE-150: escape-sequence injection | Rendered text is constant strings, numbers and hex digits; no user-supplied text is drawn |
 | CWE-1395: vulnerable third-party component | `Cargo.lock` with `--locked`, Dependabot updates, and the dependency review job on every pull request |
 
