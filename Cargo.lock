@@ -21,9 +21,9 @@ dependencies = [
 
 [[package]]
 name = "kyberlib"
-version = "0.0.26"
+version = "0.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "393c117955d65a0797df7a736e8c51fbe8fe2fd385ea3d1fce57f7bd10244514"
+checksum = "3e6275a06a5d9a4e8bc97a6f6fe3ff3b70a984c7c5f87f0b19867c9d772a1557"
 dependencies = [
  "kyberlib-simd",
  "rand_core",
@@ -41,9 +41,9 @@ dependencies = [
 
 [[package]]
 name = "kyberlib-simd"
-version = "0.0.26"
+version = "0.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "080a27d9eb8201564e814399a01c7b649e10d0f391f97ad8cf3170f2cd314336"
+checksum = "147541487cf4567c25bf9a04768d0db1caeaa67f783ff56d76254216f881be67"
 
 [[package]]
 name = "libc"

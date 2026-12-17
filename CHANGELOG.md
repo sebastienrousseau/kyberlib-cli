@@ -16,8 +16,8 @@
 
 ### Changed
 
-- Version 0.0.27, in lockstep with the kyberlib family. It still builds
-  on kyberlib 0.0.26, the latest kyberlib release.
+- Version 0.0.27, in lockstep with the kyberlib family, built on
+  kyberlib 0.0.27.
 - Dependencies, from Dependabot: the OSS-Fuzz Rust base image digest
   (#13), and `dtolnay/rust-toolchain` (new `master` pin) and
   `taiki-e/install-action` 2.91.1 in CI (#14).

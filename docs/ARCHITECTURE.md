@@ -3,7 +3,7 @@
 
 # Architecture
 
-`kyberlib-cli` is a binary, `src/main.rs`, over an unpublished library target, `src/lib.rs`, which holds all of the logic so the fuzz target can call it. `main` only calls `parse_mode` on the arguments and runs the chosen mode. It depends on `kyberlib` 0.0.26 for ML-KEM, `petitcarnets` 0.0.11 for the terminal UI, and `rand` 0.8 for `thread_rng`.
+`kyberlib-cli` is a binary, `src/main.rs`, over an unpublished library target, `src/lib.rs`, which holds all of the logic so the fuzz target can call it. `main` only calls `parse_mode` on the arguments and runs the chosen mode. It depends on `kyberlib` 0.0.27 for ML-KEM, `petitcarnets` 0.0.11 for the terminal UI, and `rand` 0.8 for `thread_rng`.
 
 - **Default mode** (no arguments, or any first argument other than `tui`): `default_round_trip` runs `MlKem768::generate`, then `encapsulate` and `decapsulate`, and compares the two shared secrets; `main` asserts the result and prints one line on standard output.
 - **`tui` mode**: a `petitcarnets` model, `TuiModel`, holds the selected parameter set, the last result, the first 8 bytes of the last shared secret in hex, and a run counter. `run_handshake` runs the same round trip for `MlKem512`, `MlKem768` or `MlKem1024`. The key, ciphertext and decapsulation key sizes shown on the cards are constants in `ParamSet::sizes`.
