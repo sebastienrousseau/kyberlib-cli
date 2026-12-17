@@ -10,6 +10,12 @@
 - CI: `github/codeql-action/upload-sarif` 4.39.7, from Dependabot
   (#17).
 
+### Fixed
+
+- `KEYS.asc` lists the two ECDSA signing keys registered on GitHub.
+  It lacked the one that signs `v0.0.26` and `v0.0.27`, so
+  `git verify-tag` against it failed for both tags.
+
 ## [0.0.27] - 2026-12-17
 
 ### Fixed
