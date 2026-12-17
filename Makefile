@@ -38,6 +38,7 @@ ci: lint test
 
 check-docs:
 	python3 scripts/check_docs.py
+	python3 scripts/test_release_notes.py
 
 install: build
 	$(INSTALL) -d $(DESTDIR)$(BINDIR)

@@ -9,10 +9,10 @@ kyberlib-cli is an experimental preview. Only the latest `0.0.x` version receive
 
 | Version | Supported |
 | :--- | :---: |
-| `0.0.26` | Yes |
-| `< 0.0.26` | No |
+| `0.0.27` | Yes |
+| `< 0.0.27` | No |
 
-kyberlib-cli 0.0.18 depends on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.26 depends on kyberlib 0.0.26.
+kyberlib-cli 0.0.18 depends on kyberlib 0.0.18, which is affected by GHSA-h7mh-pvcw-w44r (secret-dependent branches at some optimisation levels, fixed in kyberlib 0.0.19). kyberlib-cli 0.0.27 depends on kyberlib 0.0.26.
 
 ## Reporting a vulnerability
 

@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # release_notes.py reads the merged pull requests' titles.
+      pull-requests: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,6 +32,7 @@ jobs:
         run: python3 scripts/check_docs.py
       - name: Build checksums and release notes
         env:
+          GH_TOKEN: ${{ github.token }}
           REF_NAME: ${{ github.ref_name }}
           EVENT_NAME: ${{ github.event_name }}
         run: |
@@ -38,7 +41,7 @@ jobs:
           (cd dist && shasum -a 256 -- *.tar.gz > SHA256SUMS)
           VERSION="${REF_NAME#v}"
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            VERSION="0.0.26"
+            VERSION="0.0.27"
           fi
           python3 scripts/release_notes.py "$VERSION" dist/SHA256SUMS > dist/RELEASE_NOTES.md
       - name: Publish GitHub Release
