@@ -3,6 +3,13 @@
 
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- CI: `github/codeql-action/upload-sarif` 4.39.7, from Dependabot
+  (#17).
+
 ## [0.0.27] - 2026-12-17
 
 ### Fixed
