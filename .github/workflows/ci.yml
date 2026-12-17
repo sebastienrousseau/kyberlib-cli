@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/check_docs.py
+      - run: python3 scripts/test_release_notes.py
       - run: npx --yes markdownlint-cli2
   reuse:
     name: REUSE 3.3 lint
