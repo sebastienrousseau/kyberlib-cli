@@ -91,19 +91,19 @@ impl TuiModel {
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            }
+            },
             ParamSet::MlKem768 => {
                 let (dk, ek) = MlKem768::generate(&mut rng).expect("keygen");
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            }
+            },
             ParamSet::MlKem1024 => {
                 let (dk, ek) = MlKem1024::generate(&mut rng).expect("keygen");
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            }
+            },
         };
         self.verified = Some(ok);
         self.ss_preview = hex;
@@ -224,16 +224,39 @@ pub enum Mode {
     Default,
     /// The interactive terminal UI.
     Tui,
+    /// The help text.
+    Help,
+    /// The name and the version.
+    Version,
 }
 
+/// The text that `--help` prints. `tests/man.rs` compares it with the
+/// manual page, `man/kyberlib-cli.1`.
+pub const HELP: &str = "\
+Try the ML-KEM key exchange in a terminal.
+
+Usage: kyberlib-cli [tui]
+
+Without an argument, run one ML-KEM-768 round trip and print one line.
+
+Arguments:
+  tui            Open the interactive terminal UI
+
+Options:
+  -h, --help     Print this help
+  -V, --version  Print the version
+";
+
 /// Chooses the mode from the full argument list, program name first:
-/// `tui` as the first argument selects [`Mode::Tui`], and anything else,
-/// including no arguments, selects [`Mode::Default`].
+/// `tui`, `--help` (`-h`) or `--version` (`-V`) as the first argument
+/// selects its mode, and anything else, including no arguments, selects
+/// [`Mode::Default`].
 pub fn parse_mode<S: AsRef<str>>(args: &[S]) -> Mode {
-    if args.get(1).map(AsRef::as_ref) == Some("tui") {
-        Mode::Tui
-    } else {
-        Mode::Default
+    match args.get(1).map(AsRef::as_ref) {
+        Some("tui") => Mode::Tui,
+        Some("-h" | "--help") => Mode::Help,
+        Some("-V" | "--version") => Mode::Version,
+        _ => Mode::Default,
     }
 }
 
@@ -287,6 +310,20 @@ mod tests {
         );
         assert_eq!(parse_mode(&["tui"]), Mode::Default);
         assert_eq!(TuiModel::default().param, ParamSet::MlKem768);
+    }
+
+    #[test]
+    fn help_and_version_count_as_first_argument_only() {
+        for flag in ["-h", "--help"] {
+            assert_eq!(parse_mode(&["kyberlib-cli", flag]), Mode::Help);
+        }
+        for flag in ["-V", "--version"] {
+            assert_eq!(parse_mode(&["kyberlib-cli", flag]), Mode::Version);
+        }
+        assert_eq!(
+            parse_mode(&["kyberlib-cli", "keygen", "--help"]),
+            Mode::Default
+        );
     }
 
     #[test]

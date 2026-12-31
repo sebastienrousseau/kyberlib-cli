@@ -20,7 +20,7 @@
 
 ---
 
-kyberlib-cli 0.0.27 is an experimental preview built on [kyberlib](https://github.com/sebastienrousseau/kyberlib) 0.0.27. Run with no arguments, it generates an ML-KEM-768 key pair, encapsulates a shared secret to the encapsulation key, decapsulates it with the decapsulation key, checks that both shared secrets match, and prints one line. Run as `kyberlib-cli tui`, it opens an interactive terminal UI that runs the same round trip for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. It has no subcommands or options, reads and writes no files, and does not output keys. It is not published to crates.io or any other registry: build it from source.
+kyberlib-cli 0.0.27 is an experimental preview built on [kyberlib](https://github.com/sebastienrousseau/kyberlib) 0.0.27. Run with no arguments, it generates an ML-KEM-768 key pair, encapsulates a shared secret to the encapsulation key, decapsulates it with the decapsulation key, checks that both shared secrets match, and prints one line. Run as `kyberlib-cli tui`, it opens an interactive terminal UI that runs the same round trip for ML-KEM-512, ML-KEM-768 and ML-KEM-1024. Its only options are `--help` and `--version`. It reads and writes no files, and does not output keys. It is not published to crates.io or any other registry: build it from source.
 
 ---
 
@@ -68,7 +68,7 @@ cd kyberlib-cli
 cargo build --release
 ```
 
-The binary is `target/release/kyberlib-cli`. `cargo run --release` builds and runs it in one step.
+The binary is `target/release/kyberlib-cli`. `cargo run --release` builds and runs it in one step. `make install` installs the binary and its manual page (`man kyberlib-cli`) under `/usr/local`, or under `PREFIX` if you set it.
 
 To check a downloaded release's source archive against its signed tag, see [`docs/VERIFYING.md`](docs/VERIFYING.md).
 
@@ -150,7 +150,7 @@ kyberlib-cli has no benchmarks of its own. The library's measurements are in [ky
 
 ## Features
 
-- **Default mode** (no arguments): generates an ML-KEM-768 key pair with the operating-system-seeded `rand::thread_rng`, encapsulates, decapsulates, and checks that both shared secrets are equal. On success it prints one line and exits with status 0; on a mismatch it panics. Arguments other than `tui` are ignored.
+- **Default mode** (no arguments): generates an ML-KEM-768 key pair with the operating-system-seeded `rand::thread_rng`, encapsulates, decapsulates, and checks that both shared secrets are equal. On success it prints one line and exits with status 0; on a mismatch it panics. `--help` and `--version` print their text and stop. Other arguments are ignored.
 - **`tui` mode**: three cards show ML-KEM-512, -768 and -1024 with their encapsulation key, ciphertext and decapsulation key sizes. Enter, g or Space runs a round trip for the selected set and shows `PASS` or `FAIL`, the first 8 bytes of the shared secret in hex, and a run counter. Tab, Right or l selects the next set; Left or h the previous one; q, Esc or Ctrl+C quits.
 - Keys and shared secrets exist only in memory for one round trip; nothing is written to disk.
 
@@ -158,7 +158,7 @@ kyberlib-cli has no benchmarks of its own. The library's measurements are in [ky
 
 ## Configuration
 
-None. kyberlib-cli has no options, environment variables or configuration files.
+None. kyberlib-cli has no environment variables or configuration files, and its only options are `--help` and `--version`.
 
 ---
 
@@ -202,7 +202,7 @@ make coverage    # cargo llvm-cov, fails below 80% line coverage
 make check-docs  # README headings, PR template sync, version carriers
 ```
 
-The tests are 11 unit tests in `src/lib.rs` (argument dispatch, the round trip for all three parameter sets, every key binding, the rendered screen) and 3 end-to-end tests in `tests/cli.rs` that run the binary (default mode, ignored arguments, and `tui` with no terminal). CI (`.github/workflows/ci.yml`) builds and tests with warnings denied, runs clippy, tests on the MSRV, gates line and branch coverage at 80%, checks DCO sign-off, and runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review. [`DEVELOPMENT.md`](DEVELOPMENT.md) lists every job and make target. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib-cli's argument dispatch and, as key presses, to the TUI model.
+The tests are 12 unit tests in `src/lib.rs` (argument dispatch, the round trip for all three parameter sets, every key binding, the rendered screen) and 3 end-to-end tests in `tests/cli.rs` that run the binary (default mode, ignored arguments, and `tui` with no terminal), and 3 in `tests/man.rs` that compare the manual page with the program. CI (`.github/workflows/ci.yml`) builds and tests with warnings denied, runs clippy, tests on the MSRV, gates line and branch coverage at 80%, checks DCO sign-off, and runs the docs check, markdownlint, REUSE lint and, on pull requests, dependency review. [`DEVELOPMENT.md`](DEVELOPMENT.md) lists every job and make target. ClusterFuzzLite runs on pull requests with one target, `fuzz_cli_parse`, which feeds arbitrary bytes to kyberlib-cli's argument dispatch and, as key presses, to the TUI model.
 
 ---
 

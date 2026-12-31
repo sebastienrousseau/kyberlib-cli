@@ -24,12 +24,12 @@ for ML-KEM-512, -768 and -1024. See
 
 | Input | Source | How it is handled |
 | :--- | :--- | :--- |
-| Command-line arguments | The user | Only the first argument is read, and only compared for equality with `tui`; anything else selects the default mode |
+| Command-line arguments | The user | Only the first argument is read, and only compared for equality with `tui`, `-h`, `--help`, `-V` and `--version`; anything else selects the default mode |
 | Key presses | The terminal, decoded by `petitcarnets` | Matched against a fixed list of key names; every other event is ignored |
 | Randomness | `rand::thread_rng`, seeded from the operating system | Passed to kyberlib for key generation and encapsulation |
 
-It reads no files, opens no network connections, takes no options or
-configuration, and accepts no key, ciphertext or other data from
+It reads no files, opens no network connections, takes no
+configuration, has no options but `--help` and `--version`, and accepts no key, ciphertext or other data from
 outside the process.
 
 ### What it produces
@@ -69,8 +69,8 @@ length of one round trip and are never printed or written.
 
 ## Secure design principles
 
-- **Economy of mechanism.** One source file, no subcommands, no options,
-  no configuration, and three runtime dependencies (`kyberlib`,
+- **Economy of mechanism.** One source file, no options but `--help`
+  and `--version`, no configuration, and three runtime dependencies (`kyberlib`,
   `petitcarnets`, `rand`).
 - **Fail-safe defaults.** An unknown argument selects the default
   round trip, which needs no input. A failed key generation or
@@ -102,11 +102,12 @@ length of one round trip and are never printed or written.
 
 - `#![forbid(unsafe_code)]` in `src/lib.rs` and `src/main.rs`, checked
   by the `Rust lint` CI job.
-- 14 tests: 11 unit tests in `src/lib.rs` over argument dispatch, the
+- 18 tests: 12 unit tests in `src/lib.rs` over argument dispatch, the
   round trip for all three parameter sets, every key binding, the
-  parameter-set sizes and the rendered screen, and 3 end-to-end tests in `tests/cli.rs` that run
+  parameter-set sizes and the rendered screen, 3 end-to-end tests in `tests/cli.rs` that run
   the compiled binary (default mode, ignored arguments, and `tui` mode
-  without a terminal, which must exit 1 with an error).
+  without a terminal, which must exit 1 with an error), and 3 tests in
+  `tests/man.rs` that compare the manual page with the program.
 - Line coverage gated at 80% and branch coverage gated at 80% in CI
   (`cargo llvm-cov`).
 - `cargo clippy --all-targets -- -D warnings` and

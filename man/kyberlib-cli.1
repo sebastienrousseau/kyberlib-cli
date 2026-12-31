@@ -1,0 +1,76 @@
+.\" SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\" Written by hand: kyberlib-cli reads its own arguments. tests/man.rs
+.\" compares this page with the output of kyberlib-cli --help.
+.TH KYBERLIB\-CLI 1 2026-12-31 "kyberlib-cli 0.0.27" "User Commands"
+.SH NAME
+kyberlib-cli \- try the ML-KEM key exchange in a terminal
+.SH SYNOPSIS
+.B kyberlib\-cli
+.RB [ tui ]
+.br
+.B kyberlib\-cli
+.RB [ \-h | \-V ]
+.SH DESCRIPTION
+.B kyberlib\-cli
+tries ML-KEM, the key exchange of FIPS 203, on your computer.
+It makes a key pair of ML-KEM-768, agrees on a shared secret with it,
+checks that both sides have the same secret and prints one line.
+.PP
+It is an experimental preview.
+It does not print the keys, and it reads and writes no files, so you
+cannot use it to make keys for something else.
+.SH ARGUMENTS
+.TP
+tui
+Open a window in the terminal, where you can do the same with ML-KEM-512,
+ML-KEM-768 and ML-KEM-1024.
+It shows the first 8 bytes of the shared secret.
+.PP
+Only the first argument counts.
+Any other argument is ignored.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a short help text and stop.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version and stop.
+.SH KEYS
+These keys work in the window that
+.B tui
+opens:
+.TP
+.BR Tab ", " Right ", " l
+Choose the next parameter set.
+.TP
+.BR Left ", " h
+Choose the previous parameter set.
+.TP
+.BR Enter ", " g ", " Space
+Make a key pair, agree on a secret and check it.
+.TP
+.BR q ", " Esc ", " Ctrl+C
+Close the window.
+.SH EXIT STATUS
+.TP
+.B 0
+The secrets are the same, the window was closed, or the help text or the
+version was printed.
+.TP
+.B 1
+The window cannot be opened, for example because there is no terminal.
+.TP
+.B 101
+The secrets are not the same.
+.SH EXAMPLES
+Check once:
+.PP
+.EX
+$ kyberlib\-cli
+ML\-KEM\-768 keypair + handshake verified (run \(gakyberlib\-cli tui\(ga for interactive TUI)
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/kyberlib\-cli/issues>.
+.SH SEE ALSO
+The library: <https://github.com/sebastienrousseau/kyberlib>
