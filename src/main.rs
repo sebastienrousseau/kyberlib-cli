@@ -15,11 +15,11 @@ fn main() {
                 eprintln!("TUI error: {err}");
                 std::process::exit(1);
             }
-        },
+        }
         Mode::Default => {
             assert!(default_round_trip(), "shared secret mismatch");
             println!("{DEFAULT_OK}");
-        },
+        }
         Mode::Help => print!("{HELP}"),
         Mode::Version => println!("kyberlib-cli {}", env!("CARGO_PKG_VERSION")),
     }

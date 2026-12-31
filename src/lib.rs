@@ -91,19 +91,19 @@ impl TuiModel {
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            },
+            }
             ParamSet::MlKem768 => {
                 let (dk, ek) = MlKem768::generate(&mut rng).expect("keygen");
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            },
+            }
             ParamSet::MlKem1024 => {
                 let (dk, ek) = MlKem1024::generate(&mut rng).expect("keygen");
                 let (ct, ss_a) = ek.encapsulate(&mut rng).expect("encap");
                 let ss_b = dk.decapsulate(&ct);
                 (ss_a == ss_b, Self::hex_prefix(ss_a.as_bytes()))
-            },
+            }
         };
         self.verified = Some(ok);
         self.ss_preview = hex;
