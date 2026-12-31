@@ -5,10 +5,28 @@
 
 ## [Unreleased]
 
+### Added
+
+- **Manual page**: `man kyberlib-cli`, installed by `make install`. It is
+  written by hand, because the program reads its own arguments;
+  `tests/man.rs` compares it with `--help` both ways, and `make
+  man-check`, which CI runs, fails when the page is missing or `man`
+  warns.
+- **`--help` (`-h`) and `--version` (`-V`)**. They ran the round trip
+  before, like any other argument.
+
 ### Changed
 
 - CI: `github/codeql-action/upload-sarif` 4.39.7, from Dependabot
   (#17).
+- `taiki-e/install-action` 2.91.3 in CI and the OSS-Fuzz Rust base
+  image digest, from Dependabot (#20, #22).
+
+### Fixed
+
+- `KEYS.asc` lists the two ECDSA signing keys registered on GitHub.
+  It lacked the one that signs `v0.0.26` and `v0.0.27`, so
+  `git verify-tag` against it failed for both tags.
 
 ## [0.0.27] - 2026-12-17
 

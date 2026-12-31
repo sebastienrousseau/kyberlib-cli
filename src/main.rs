@@ -5,7 +5,7 @@
 
 #![forbid(unsafe_code)]
 
-use kyberlib_cli::{default_round_trip, parse_mode, tea, Mode, TuiModel, DEFAULT_OK};
+use kyberlib_cli::{default_round_trip, parse_mode, tea, Mode, TuiModel, DEFAULT_OK, HELP};
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -20,5 +20,7 @@ fn main() {
             assert!(default_round_trip(), "shared secret mismatch");
             println!("{DEFAULT_OK}");
         }
+        Mode::Help => print!("{HELP}"),
+        Mode::Version => println!("kyberlib-cli {}", env!("CARGO_PKG_VERSION")),
     }
 }
